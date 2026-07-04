@@ -1,4 +1,3 @@
-<!--redeploy-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161514'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='600' fill='%23fdfaf3' text-anchor='middle'%3EVT%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#fbf9f4;
@@ -171,6 +171,20 @@ h2.section-title{font-family:var(--font-display); font-weight:600; font-size:cla
 .skill-pill:hover .skill-tooltip{opacity:1; transform:translateY(0);}
 .skills-empty{color:var(--text-faint); font-family:var(--font-mono); font-size:13px; padding:30px 0; display:none;}
 
+/* ---------- currently learning ---------- */
+.learning{padding:80px 0;}
+.learning-row{display:flex; flex-wrap:wrap; gap:14px; margin-top:36px;}
+.learning-chip{display:flex; align-items:center; gap:10px; background:var(--surface); border:1.5px dashed var(--line-strong); border-radius:999px; padding:12px 22px; font-family:var(--font-mono); font-size:13.5px; transition:transform .25s ease, border-color .25s ease;}
+.learning-chip:hover{transform:translateY(-3px); border-color:var(--violet); border-style:solid;}
+.learning-chip .lp{width:7px; height:7px; border-radius:50%; background:var(--coral); animation:pulse 1.8s ease-in-out infinite;}
+
+/* ---------- floating hire me ---------- */
+.float-hire{position:fixed; bottom:26px; right:26px; z-index:150; background:var(--text); color:#fff; font-family:var(--font-mono); font-size:13px; font-weight:600; padding:15px 24px; border-radius:999px; display:flex; align-items:center; gap:9px; box-shadow:0 12px 30px rgba(0,0,0,0.22); transition:transform .25s ease, box-shadow .25s ease; opacity:0; pointer-events:none;}
+.float-hire.show{opacity:1; pointer-events:auto;}
+.float-hire:hover{transform:translateY(-3px) scale(1.03); box-shadow:0 16px 36px rgba(0,0,0,0.28);}
+.float-hire svg{width:15px; height:15px;}
+@media (max-width:520px){.float-hire{bottom:16px; right:16px; padding:13px 18px; font-size:12px;}}
+
 /* ---------- experience ---------- */
 .experience{padding:120px 0;}
 .exp-card{display:grid; grid-template-columns:120px 1fr; gap:28px; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:32px; margin-top:44px; position:relative; overflow:hidden;}
@@ -201,6 +215,7 @@ h2.section-title{font-family:var(--font-display); font-weight:600; font-size:cla
 .project-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;}
 .project-badge{font-family:var(--font-mono); font-size:10px; letter-spacing:0.06em; padding:4px 10px; border-radius:999px; text-transform:uppercase;}
 .badge-flagship{background:var(--coral-dim); color:var(--coral); border:1px solid rgba(224,86,47,0.3);}
+.badge-progress{background:var(--gold-dim); color:var(--gold); border:1px solid rgba(201,138,18,0.3);}
 .badge-complete{background:var(--surface-2); color:var(--text-dim); border:1px solid var(--line-strong);}
 .project-card h3{font-family:var(--font-display); font-size:20px; font-weight:600; margin-bottom:10px; color:var(--text);}
 .project-card p{font-size:14px; color:var(--text-dim); margin-bottom:18px; min-height:66px;}
@@ -209,6 +224,32 @@ h2.section-title{font-family:var(--font-display); font-weight:600; font-size:cla
 .project-link{display:inline-flex; align-items:center; gap:7px; font-family:var(--font-mono); font-size:12.5px; color:var(--violet); border-bottom:1px solid transparent; transition:border-color .2s ease, gap .2s ease;}
 .project-link:hover{border-color:var(--violet); gap:10px;}
 .project-link svg{width:13px; height:13px;}
+.project-link.disabled{color:var(--text-faint); pointer-events:none;}
+.card-link-row{display:flex; gap:20px; flex-wrap:wrap; margin-bottom:18px;}
+.details-btn{margin-top:4px; font-family:var(--font-mono); font-size:12.5px; padding:10px 18px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); cursor:pointer; transition:all .25s ease; display:inline-flex; align-items:center; gap:7px;}
+.details-btn:hover{border-color:var(--violet); background:var(--violet-dim);}
+
+/* ---------- modal ---------- */
+.modal-overlay{position:fixed; inset:0; background:rgba(22,21,20,0.55); backdrop-filter:blur(4px); z-index:200; display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none; transition:opacity .3s ease;}
+.modal-overlay.open{opacity:1; pointer-events:auto;}
+.modal-box{background:var(--surface); border-radius:24px; max-width:680px; width:100%; max-height:86vh; overflow-y:auto; padding:40px; position:relative; transform:translateY(24px) scale(0.98); transition:transform .35s cubic-bezier(.16,.84,.44,1);}
+.modal-overlay.open .modal-box{transform:translateY(0) scale(1);}
+.modal-close{position:absolute; top:20px; right:20px; width:36px; height:36px; border-radius:50%; border:1px solid var(--line-strong); background:var(--surface); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .2s ease;}
+.modal-close:hover{background:var(--violet-dim); border-color:var(--violet);}
+.modal-close svg{width:16px; height:16px;}
+.modal-badge{margin-bottom:14px;}
+.modal-box h3{font-family:var(--font-display); font-size:26px; font-weight:600; margin-bottom:18px; padding-right:40px;}
+.modal-links{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:26px;}
+.modal-links a, .modal-links span{font-family:var(--font-mono); font-size:12.5px; padding:9px 16px; border-radius:999px; border:1px solid var(--line-strong); display:inline-flex; align-items:center; gap:7px; transition:all .2s ease;}
+.modal-links a:hover{border-color:var(--violet); background:var(--violet-dim);}
+.modal-links span.unavailable{color:var(--text-faint); background:var(--surface-2);}
+.modal-links svg{width:13px; height:13px;}
+.modal-section{margin-bottom:22px;}
+.modal-section h5{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--violet); margin-bottom:10px;}
+.modal-section p{color:var(--text-dim); font-size:14.5px; line-height:1.65;}
+.modal-section ul{padding-left:18px; color:var(--text-dim); font-size:14.5px; line-height:1.65;}
+.modal-section ul li{margin-bottom:6px;}
+.modal-tags{display:flex; flex-wrap:wrap; gap:7px;}
 
 /* ---------- stats ---------- */
 .stats-strip{padding:60px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
@@ -244,6 +285,7 @@ footer p{font-family:var(--font-mono); font-size:12px; color:var(--text-faint);}
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#learning">Learning</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#certifications">Certifications</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -260,10 +302,17 @@ footer p{font-family:var(--font-mono); font-size:12px; color:var(--text-faint);}
       <h1>I build systems that <em>verify</em>, not just generate.</h1>
       <p class="lead">CS student passionate about turning data into insights, AI into impact, and challenges into intelligent solutions.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary magnetic" href="#projects">View Projects</a>
-        <a class="btn btn-ghost magnetic" href="https://github.com/v-tuwar" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.24 9.24 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
-          GitHub
+        <a class="btn btn-primary magnetic" href="#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          View Projects
+        </a>
+        <a class="btn btn-ghost magnetic" href="resume.pdf" download id="resumeBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+          Download Resume
+        </a>
+        <a class="btn btn-ghost magnetic" href="#contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          Contact Me
         </a>
       </div>
     </div>
@@ -303,9 +352,8 @@ footer p{font-family:var(--font-mono); font-size:12px; color:var(--text-faint);}
 
     <div class="bento">
       <div class="bento-bio reveal about-bio">
-        <p>I'm a <strong>Computer Science Engineering student at Cambridge Institute of Technology, Bengaluru</strong>, focused on generative AI, RAG systems, and full-stack AI applications.</p>
-        <p>Most of my work sits at the intersection of two things: getting LLMs to produce useful output, and building the verification layers that catch them when they don't. My flagship project, a 6-stage hybrid hallucination detection pipeline, exists because I care as much about whether a model's answer is <em>true</em> as whether it's fluent.</p>
-        <p>Outside of code, I coordinate campus tech events and run in community marathons — I like systems and momentum, whether they're made of transformers or people.</p>
+        <p>Aspiring Data Scientist and AI Engineer passionate about building intelligent systems using Generative AI, Large Language Models, Machine Learning, and Data Analytics.</p>
+        <p>I enjoy solving real-world problems through data-driven solutions and continuously expanding my technical expertise. Currently seeking internships and full-time opportunities where I can contribute, learn, and grow.</p>
       </div>
       <div class="bento-cgpa reveal">
         <div class="big">8.49</div>
@@ -352,6 +400,15 @@ footer p{font-family:var(--font-mono); font-size:12px; color:var(--text-faint);}
 
     <div id="skillsContainer"></div>
     <div class="skills-empty" id="skillsEmpty">No technologies match that search.</div>
+  </div>
+</section>
+
+<!-- CURRENTLY LEARNING -->
+<section class="learning" id="learning">
+  <div class="wrap">
+    <div class="eyebrow reveal">📚 Currently Learning</div>
+    <h2 class="section-title reveal">What I'm exploring right now.</h2>
+    <div class="learning-row" id="learningRow"></div>
   </div>
 </section>
 
@@ -434,6 +491,20 @@ footer p{font-family:var(--font-mono); font-size:12px; color:var(--text-faint);}
 
 <footer><p>&copy; 2026 Vaishnavi. Built with HTML, CSS & a healthy respect for verified claims.</p></footer>
 
+<a class="float-hire" id="floatHire" href="mailto:tuwarvaishnavi71@gmail.com">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+  Hire Me
+</a>
+
+<div class="modal-overlay" id="projectModal">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" id="modalClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
 <script>
 /* ---------------- custom cursor ---------------- */
 const dot = document.getElementById('cursorDot');
@@ -469,7 +540,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* ---------------- nav scrollspy ---------------- */
 const navLinks = document.querySelectorAll('.nav-links a');
-const sections = ['about','skills','experience','certifications','projects','contact'].map(id=>document.getElementById(id));
+const sections = ['about','skills','learning','experience','certifications','projects','contact'].map(id=>document.getElementById(id));
 window.addEventListener('scroll', ()=>{
   let current = '';
   sections.forEach(sec=>{ const r = sec.getBoundingClientRect(); if(r.top<=120 && r.bottom>=120) current = sec.id; });
@@ -493,8 +564,24 @@ function animateGauge(){
 }
 setTimeout(animateGauge, 500);
 
+/* ---------------- currently learning ---------------- */
+const learningItems = ['Agentic AI', 'MCP', 'Advanced RAG', 'Docker'];
+const learningRow = document.getElementById('learningRow');
+learningItems.forEach(item=>{
+  const chip = document.createElement('div');
+  chip.className = 'learning-chip';
+  chip.innerHTML = `<span class="lp"></span>${item}`;
+  learningRow.appendChild(chip);
+});
+
+/* ---------------- floating hire me ---------------- */
+const floatHire = document.getElementById('floatHire');
+window.addEventListener('scroll', ()=>{
+  floatHire.classList.toggle('show', window.scrollY > 500);
+});
+
 /* ---------------- marquee content ---------------- */
-const marqueeItems = ['Python','LangChain','RAG','FAISS','PyTorch','FastAPI','Power BI','Streamlit','SQL','Generative AI'];
+const marqueeItems = ['Python','LangChain','RAG','FAISS','PyTorch','BERT / SBERT','FastAPI','Power BI','SQL','Prompt Engineering'];
 const track = document.getElementById('marqueeTrack');
 [...marqueeItems, ...marqueeItems].forEach(t=>{
   const span = document.createElement('span'); span.textContent = t; track.appendChild(span);
@@ -514,12 +601,6 @@ const skillCategories = [
       {name:'Generative AI', tip:'Designing prompts and pipelines that turn raw data into usable, natural-language output.'},
       {name:'Large Language Models', tip:'Working with LLMs as reasoning and generation engines inside larger systems.'},
     ]},
-  { name:'AI & Machine Learning', color:'var(--teal)',
-    items:[
-      {name:'Machine Learning', tip:'Classical ML approaches for classification, prediction, and evaluation tasks.'},
-      {name:'Deep Learning', tip:'Neural network architectures for representation learning and NLP tasks.'},
-      {name:'PyTorch', tip:"Core framework behind my hallucination detection pipeline's model layers."},
-    ]},
   { name:'Applied AI & Research Tools', color:'var(--gold)',
     items:[
       {name:'LangChain', tip:'Orchestrating multi-step LLM chains — retrieval, verification, generation.'},
@@ -534,8 +615,11 @@ const skillCategories = [
       {name:'RESTful APIs', tip:'Designing clean, predictable endpoints that other systems can rely on.'},
       {name:'System Design', tip:'Structuring multi-module systems with clear separation of concerns.'},
     ]},
-  { name:'Data Science & Analytics', color:'var(--coral)',
+  { name:'Data Science', color:'var(--coral)',
     items:[
+      {name:'Machine Learning', tip:'Classical ML approaches for classification, prediction, and evaluation tasks.'},
+      {name:'Deep Learning', tip:'Neural network architectures for representation learning and NLP tasks.'},
+      {name:'PyTorch', tip:"Core framework behind my hallucination detection pipeline's model layers."},
       {name:'Pandas', tip:'Data wrangling and transformation for every analytics project I build.'},
       {name:'NumPy', tip:'Numerical computation underneath most of my data pipelines.'},
       {name:'SQL Optimization', tip:'Writing queries that stay fast as datasets and joins grow.'},
@@ -623,15 +707,63 @@ certsData.forEach((c,i)=>{
 /* ---------------- projects data ---------------- */
 const projectsData = [
   { title:'Hybrid Hallucination Detection Framework', badge:'Flagship', badgeClass:'badge-flagship',
-    desc:'A 6-stage hybrid pipeline for detecting hallucinated claims in LLM-generated text, combining contrastive reasoning, RAG-based retrieval, and NLI-based verification.',
-    tags:['PyTorch','LangChain','FAISS','RAG','NLI'], link:'https://github.com/v-tuwar/Hallucation-Detection-Framework' },
+    desc:'An AI pipeline combining 1D-CNN token confidence analysis, RAG-based fact-checking, and NLI asymmetry scoring to assess LLM output reliability end-to-end.',
+    tags:['PyTorch','LangChain','FAISS','OpenRouter','1D-CNN','NLI'],
+    github:'https://github.com/v-tuwar/Hallucation-Detection-Framework',
+    liveDemo:null,
+    features:[
+      'A 6-stage pipeline separating generation-time and verification-time reasoning rather than checking claims as an afterthought',
+      '1D-CNN token confidence analysis used as a fast triage layer before heavier verification runs',
+      'RAG-based fact-checking against real source documents, plus NLI asymmetry scoring to catch subtly contradicted claims',
+      'Reduced LLM API verification calls by 60–70% via CNN triage routing — a real production-cost optimization, not just an accuracy exercise',
+      'Evaluated on TruthfulQA and HaluEval, two standard hallucination benchmarks, rather than only ad-hoc test cases'
+    ],
+    challenges:'The hardest part was deciding where verification should sit in the pipeline — checking claims during generation is fast but weak, while full RAG + NLI verification is accurate but expensive to run on every output. The 1D-CNN triage layer exists specifically to solve that: cheaply flag which outputs actually need the expensive verification path, which is what got the 60–70% reduction in API calls.',
+    learned:'This project sharpened my sense of the difference between generation-time and verification-time RAG, and taught me to treat hallucination detection as a systems/cost problem as much as an accuracy problem — benchmarking against TruthfulQA and HaluEval also pushed me to validate against standards instead of just my own test cases.'
+  },
   { title:'AI Based Answer Evaluator System', badge:'Complete', badgeClass:'badge-complete',
-    desc:'An AI-based application for automated grading of subjective answers, using semantic similarity and feedback generation.',
-    tags:['NLP','Semantic Similarity','Transformers'], link:'https://github.com/v-tuwar/AI-Based-Paper-Evaluator-System' },
+    desc:'An NLP system for automated grading of descriptive answers via semantic similarity scoring and context-aware feedback generation, shipped as a full-stack product.',
+    tags:['BERT','SBERT','FastAPI','Streamlit','SQLite'],
+    github:'https://github.com/v-tuwar/AI-Based-Paper-Evaluator-System',
+    liveDemo:null,
+    features:[
+      'Semantic similarity scoring between a student answer and a reference answer using BERT and SBERT embeddings',
+      'Context-aware feedback generation alongside the numeric score, not just a bare grade',
+      'Full-stack delivery: FastAPI backend, Streamlit UI, and SQLite storage — a deployable system, not just a notebook model',
+      'End-to-end pipeline from raw answer text to score plus feedback in one flow'
+    ],
+    challenges:'Subjective answers can be correct while worded completely differently from the reference answer, so keyword-matching approaches fail immediately. Tuning semantic similarity thresholds so paraphrased-but-correct answers scored fairly — without also rewarding answers that were similar in wording but wrong in meaning — was the main challenge.',
+    learned:'Turning a model into an actual product taught me as much as the NLP itself — wiring FastAPI, Streamlit, and SQLite together end-to-end meant thinking about latency, storage, and UI decisions I would\'ve skipped if I\'d stopped at a notebook demo.'
+  },
   { title:'Tool & Equipment Management System', badge:'Complete', badgeClass:'badge-complete',
-    desc:'A web-based system for managing inventory, equipment rentals, availability, maintenance, and user records through a simple, efficient interface.',
-    tags:['Full-Stack','Web','Relational DB'], link:'https://github.com/v-tuwar/ToolEquipment' },
+    desc:'A normalized, database-driven system with optimized SQL queries for tracking tool allocation and returns, eliminating redundancy and improving retrieval performance.',
+    tags:['SQL','Relational DB Design','Query Optimization'],
+    github:'https://github.com/v-tuwar/ToolEquipment',
+    liveDemo:null,
+    features:[
+      'Normalized relational schema for tracking inventory, allocation, and returns without duplicated state',
+      'Optimized SQL queries to keep retrieval fast as tool and rental records grow',
+      'Maintenance and availability tracking tied directly to the allocation records',
+      'Designed to eliminate the redundancy that comes from denormalized, ad-hoc spreadsheet tracking'
+    ],
+    challenges:'The main challenge was schema design — inventory, rentals, maintenance, and users all reference each other, so keeping the relational structure clean (without duplicate or inconsistent state when an item is mid-rental and needs maintenance) took a few iterations of normalization.',
+    learned:'This was my clearest lesson in relational database design outside of coursework — thinking through foreign keys, normalization, and edge cases like "what happens if equipment is rented and reported broken at the same time" before writing any front-end.'
+  },
+  { title:'Gen AI Text Classification Tool', badge:'In Progress', badgeClass:'badge-progress',
+    desc:'A Generative AI classifier for road accident report narratives, using zero-shot and few-shot prompting, benchmarked against manual annotation.',
+    tags:['Python','LLM API','Prompt Engineering'],
+    github:'https://github.com/v-tuwar',
+    liveDemo:null,
+    features:[
+      'Zero-shot and few-shot prompting strategies applied to real-world narrative text rather than clean benchmark data',
+      'Benchmarking LLM classification output directly against manual human annotation',
+      'Applied research framing — accuracy is measured, not assumed'
+    ],
+    challenges:'Road accident narratives are messy, inconsistent free text, so getting a zero/few-shot prompt to generalize across writing styles — without heavy fine-tuning — has been the central challenge so far.',
+    learned:'Still in progress, but it\'s already sharpened how I think about prompt design for noisy real-world text versus clean academic datasets, and how to structure a fair benchmark against human annotation.'
+  },
 ];
+
 const projectGrid = document.getElementById('projectGrid');
 projectsData.forEach((p,i)=>{
   const card = document.createElement('div');
@@ -642,9 +774,10 @@ projectsData.forEach((p,i)=>{
     <h3>${p.title}</h3>
     <p>${p.desc}</p>
     <div class="tag-row">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-    <a class="project-link" href="${p.link}" target="_blank" rel="noopener">View on GitHub
+    <button class="details-btn" data-idx="${i}">
+      View Full Details
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
-    </a>`;
+    </button>`;
   card.addEventListener('mousemove', e=>{
     const r = card.getBoundingClientRect();
     const px = (e.clientX-r.left)/r.width - 0.5, py = (e.clientY-r.top)/r.height - 0.5;
@@ -654,6 +787,56 @@ projectsData.forEach((p,i)=>{
   projectGrid.appendChild(card);
   io.observe(card);
 });
+
+/* ---------------- project modal ---------------- */
+const modalOverlay = document.getElementById('projectModal');
+const modalContent = document.getElementById('modalContent');
+const modalClose = document.getElementById('modalClose');
+
+function openModal(p){
+  modalContent.innerHTML = `
+    <span class="project-badge ${p.badgeClass} modal-badge">${p.badge}</span>
+    <h3>${p.title}</h3>
+    <div class="modal-links">
+      <a href="${p.github}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.24 9.24 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        GitHub Repository
+      </a>
+      ${p.liveDemo
+        ? `<a href="${p.liveDemo}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg> Live Demo</a>`
+        : `<span class="unavailable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg> Not deployed yet</span>`}
+    </div>
+    <div class="modal-section">
+      <h5>Tech Stack</h5>
+      <div class="modal-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+    <div class="modal-section">
+      <h5>Key Features</h5>
+      <ul>${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+    </div>
+    <div class="modal-section">
+      <h5>Challenges</h5>
+      <p>${p.challenges}</p>
+    </div>
+    <div class="modal-section">
+      <h5>What I Learned</h5>
+      <p>${p.learned}</p>
+    </div>
+  `;
+  modalOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  modalOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('.details-btn');
+  if(btn) openModal(projectsData[+btn.dataset.idx]);
+});
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', e=>{ if(e.target === modalOverlay) closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeModal(); });
 
 bindCursorTargets();
 
